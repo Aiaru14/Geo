@@ -1,0 +1,1092 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOGRAPHY PRO | §24 | BY AIARU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ink:#153648;
+ --green:#087d70;
+ --blue:#246fae;
+ --border:#d4e8e7;
+ --scale:1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+ margin:0;color:var(--ink);
+ font-family:"Noto Sans","Segoe UI",Arial,sans-serif;
+ background:linear-gradient(130deg,#e9f9f2,#e8f5ff 55%,#fff5e7);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}
+
+/* СОЛ ЖАҚ ПАНЕЛЬ */
+.sidebar{
+ position:fixed;top:0;left:0;bottom:0;
+ width:290px;padding:16px;
+ background:#fffffffa;
+ border-right:1px solid var(--border);
+ z-index:45;overflow-y:auto;
+ display:flex;flex-direction:column;gap:9px;
+ transition:transform .2s;
+}
+.sidebar h2{
+ color:#0c8878;font-size:24px;
+ margin:5px 0;
+ font-weight:900;
+}
+.sidebar small{
+ color:#668593;font-size:12px;font-weight:800;
+}
+.sidebar nav{display:grid;gap:5px;margin:12px 0}
+.sidebar nav button{
+ border:0;background:transparent;
+ color:#3b6273;border-radius:12px;
+ text-align:left;padding:13px 10px;
+ font-size:14px;font-weight:900;
+}
+.sidebar nav button.active{
+ background:linear-gradient(95deg,#d8f7e7,#e2f0ff);
+ color:#087d70;border-left:4px solid #14a189;
+}
+.side-bottom{margin-top:auto;display:grid;gap:8px}
+.side-btn{
+ border:1px solid #c7e1e4;
+ background:#e9f5f7;
+ padding:12px;border-radius:11px;
+ text-align:left;color:#245e71;
+ font-size:13px;font-weight:900;
+}
+.side-btn.primary{
+ background:linear-gradient(95deg,#118a79,#2a80b9);
+ color:white;border:0;
+}
+#zoom{width:100%;accent-color:var(--green)}
+.author{
+ text-align:center;font-weight:900;
+ letter-spacing:2px;color:#7b98a3;
+}
+.main{
+ margin-left:290px;min-height:100vh;
+ transition:margin-left .2s;
+}
+body.panel-hidden .sidebar{
+ transform:translateX(-110%);
+}
+body.panel-hidden .main{margin-left:0}
+#restorePanel{
+ display:none;position:fixed;top:14px;left:14px;
+ z-index:80;background:#087f72;color:white;
+ font-size:22px;border:0;padding:9px 15px;
+ border-radius:12px;
+}
+body.panel-hidden #restorePanel{display:block}
+body.panel-hidden .top{padding-left:78px}
+
+/* ЖОҒАРҒЫ БӨЛІК */
+.top{
+ position:sticky;top:0;z-index:25;
+ display:flex;align-items:center;gap:12px;
+ padding:12px 24px;min-height:71px;
+ background:#ffffffeb;
+ border-bottom:1px solid var(--border);
+}
+.top strong{font-size:18px;color:#0c8478;font-weight:900}
+.top-right{
+ margin-left:auto;display:flex;gap:8px;
+}
+.clock,.timer{
+ background:white;border:1px solid #d4e7ea;
+ border-radius:11px;padding:10px 13px;
+ font-size:17px;font-weight:900;white-space:nowrap;
+}
+.timer{color:#108877}
+.clock{color:#287bbb}
+.progress{height:5px;background:#e1eff0}
+.progress div{
+ height:100%;width:10%;
+ background:linear-gradient(90deg,#0ba58e,#54a8dc);
+ transition:.25s;
+}
+
+/* САБАҚ МАЗМҰНЫ */
+.slide{
+ width:min(1170px,95%);margin:27px auto 42px;
+ font-size:calc(24px * var(--scale));
+ font-weight:750;line-height:1.7;
+}
+.slide h1{
+ font-size:1.95em;line-height:1.24;
+ font-weight:900;color:#12486a;margin:12px 0 24px;
+}
+.slide h2{
+ font-size:1.43em;line-height:1.3;
+ font-weight:900;color:#145d79;margin:0 0 15px;
+}
+.slide h3{font-size:1.12em;font-weight:900}
+.slide p,.slide li{line-height:1.75}
+.eyebrow{
+ display:inline-block;border-radius:100px;
+ background:#d6f4e8;color:#087d70;
+ padding:8px 15px;font-size:.68em;
+ font-weight:900;
+}
+.card{
+ margin:20px 0;padding:29px;
+ border-radius:23px;background:#fffffff2;
+ border:1px solid white;
+ box-shadow:0 12px 35px #235e8014;
+ min-width:0;
+}
+.hero{
+ background:linear-gradient(120deg,#dff8eb,#e4f2ff,#fff3e4);
+ padding:40px;
+}
+.blue{background:linear-gradient(125deg,#e3f3ff,#fff)}
+.green{background:linear-gradient(125deg,#e4f9ed,#fff)}
+.peach{background:linear-gradient(125deg,#fff0e2,#fff)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+.grid .card{margin:0}
+.note{
+ background:#fff9e7;border-left:5px solid #edb950;
+ border-radius:0 15px 15px 0;
+ padding:19px 23px;margin:20px 0;
+}
+.chips,.actions,.pills{
+ display:flex;gap:10px;flex-wrap:wrap;margin-top:17px;
+}
+.chip{
+ border-radius:40px;background:white;
+ border:1px solid #d0e5e5;padding:8px 15px;
+ font-size:.75em;font-weight:900;
+}
+.action{
+ border:1px solid #cce0e4;
+ border-radius:12px;padding:13px 20px;
+ color:#25647a;background:#e5f3f6;
+ font-weight:900;font-size:.84em;
+}
+.action.primary{
+ background:linear-gradient(95deg,#118d7a,#267db8);
+ color:white;border:0;
+}
+.answer{
+ background:#e2f8ec;border:2px solid #bce8ce;
+ border-radius:16px;padding:21px;
+ margin-top:18px;
+}
+.plan{
+ display:grid;grid-template-columns:125px 1fr;
+ gap:15px;padding:15px 0;
+ border-bottom:1px solid #e2edef;
+}
+.plan strong{color:#128b7c}
+
+/* ФОТО ЖӘНЕ СЫЗБАЛАР */
+.figure{
+ display:block;width:100%;
+ margin:24px 0;padding:18px;
+ background:white;border-radius:23px;
+ border:1px solid #d4e9ec;
+ box-shadow:0 12px 30px #235c7b13;
+}
+.figure svg{
+ width:100%;height:auto;max-height:480px;display:block;
+}
+.figure img{
+ width:100%;height:auto;max-height:480px;
+ display:block;object-fit:contain;
+ border-radius:16px;background:#edf6f7;
+}
+.figure figcaption{
+ font-size:.73em;font-weight:800;
+ text-align:center;margin-top:14px;color:#476c7c;
+}
+.data-table{
+ width:100%;border-collapse:collapse;
+ background:white;border-radius:12px;
+}
+.data-table th,.data-table td{
+ border-bottom:1px solid #e2ecef;
+ padding:15px;text-align:left;
+ font-size:.83em;font-weight:800;
+}
+.data-table th{background:#d6f1e9;color:#117b71}
+
+/* ОҚУШЫЛАР, ЕСЕПТЕР, ТЕСТ */
+.student-name{
+ font-size:2.15em;font-weight:900;color:#0d897c;
+ overflow-wrap:anywhere;
+}
+.pill{
+ background:#eaf3f7;border:1px solid #cde2e7;
+ border-radius:10px;padding:10px 12px;
+ font-size:.75em;font-weight:900;color:#3a687b;
+}
+.pill.done{background:#d8f5e6;color:#16826f}
+.pill.active{outline:3px solid #248bb6}
+.option{
+ display:block;width:100%;text-align:left;
+ background:white;color:#173b4d;
+ border:2px solid #dbe9ed;border-radius:13px;
+ padding:17px;margin:10px 0;
+ font-weight:900;font-size:1em;
+}
+.option.correct{background:#dcf7e9;border-color:#1aa67c}
+.option.wrong{background:#ffebeb;border-color:#df7777}
+.grade-line{
+ display:grid;grid-template-columns:1fr 120px 150px;
+ gap:12px;align-items:center;
+ border-bottom:1px solid #e1ecee;padding:12px 0;
+}
+.grade-line input{
+ min-width:0;width:100%;padding:10px;
+ border:1px solid #c7dee3;border-radius:9px;
+}
+.grade-label{font-size:.7em}
+
+/* ФОРМУЛАЛАР */
+.formula{
+ background:linear-gradient(100deg,#e3f2ff,#e9faf4);
+ color:#12699f;border-radius:15px;
+ padding:18px;text-align:center;
+ font-family:"Cambria Math",Georgia,serif;
+ font-size:1.4em;font-weight:700;
+ margin:20px 0;overflow-wrap:anywhere;
+}
+.frac{
+ display:inline-flex;flex-direction:column;
+ vertical-align:middle;text-align:center;
+ line-height:1.15;white-space:nowrap;
+}
+.frac span:first-child{
+ border-bottom:2px solid currentColor;padding:0 .18em .10em;
+}
+.frac span:last-child{padding:.10em .18em 0}
+
+/* ТӨМЕНГІ БАСҚАРУ */
+.footer{
+ position:sticky;bottom:0;z-index:20;
+ background:#ffffffef;border-top:1px solid #d6e7eb;
+ padding:13px 23px;display:flex;
+ align-items:center;justify-content:space-between;gap:12px;
+}
+.footer b{font-size:12px;color:#88a2aa;letter-spacing:2px}
+.footer button{
+ padding:12px 19px;border:1px solid #d2e5e8;
+ background:white;border-radius:11px;
+ color:#28687e;font-weight:900;
+}
+.footer button.primary{background:#128c7d;color:white;border:0}
+
+/* ИНТЕРАКТИВТІ ТАҚТА */
+#openBoard{
+ position:fixed;top:94px;right:18px;z-index:30;
+ border:0;border-radius:13px;
+ background:linear-gradient(95deg,#0e907b,#2a7dbb);
+ color:white;padding:13px 19px;
+ font-size:15px;font-weight:900;
+ box-shadow:0 9px 25px #205c7940;
+}
+.board{
+ display:none;position:fixed;inset:0;z-index:300;
+ background:white;flex-direction:column;
+}
+.board.visible{display:flex}
+#boardCanvas{
+ width:100%;flex:1;min-height:0;
+ touch-action:none;cursor:crosshair;
+}
+.board-tools{
+ order:2;display:flex;align-items:center;
+ justify-content:center;flex-wrap:wrap;
+ gap:7px;padding:10px;
+ background:#e8f6f3;border-top:2px solid #c5e4e0;
+}
+.board-tools button{
+ padding:9px;border:1px solid #c0dce0;
+ border-radius:9px;background:white;
+ color:#305c71;font-size:12px;font-weight:900;
+}
+.board-tools button.selected{background:#c6f2e0}
+.board-tools .color{
+ width:32px;height:32px;border-radius:50%;
+ border:3px solid white;padding:0;
+}
+.board-tools .color.selected{outline:3px solid #2193a5}
+.board-tools input{width:100px;accent-color:#139583}
+
+@media(max-width:1000px){
+ .sidebar{transform:translateX(-110%)}
+ .main{margin-left:0}
+ .sidebar.open{transform:translateX(0)}
+ #restorePanel{display:block}
+ .top{padding-left:74px}
+}
+@media(max-width:700px){
+ .slide{font-size:calc(19px * var(--scale))}
+ .slide h1{font-size:1.6em}
+ .card,.hero{padding:20px}
+ .grid{grid-template-columns:1fr}
+ .top{padding:8px 9px 8px 68px}
+ .top strong{font-size:12px}
+ .top-right{gap:4px}
+ .clock,.timer{font-size:11px;padding:7px}
+ .footer{padding:9px}
+ .footer b{display:none}
+ .footer button{padding:10px;font-size:12px}
+ .grade-line{
+  grid-template-columns:1fr 75px 90px;
+  gap:5px;font-size:12px;
+ }
+ .plan{grid-template-columns:90px 1fr}
+ #openBoard{
+  top:auto;bottom:75px;right:8px;
+  font-size:12px;padding:10px;
+ }
+ .board-tools{padding:5px;gap:4px}
+ .board-tools button{padding:6px;font-size:11px}
+ .board-tools .color{width:25px;height:25px}
+}
+</style>
+</head>
+
+<body>
+<button id="restorePanel">☰</button>
+
+<aside class="sidebar" id="sidebar">
+ <button id="hidePanel" class="side-btn primary">☰ Панельді жасыру</button>
+ <h2>🌍 GEOGRAPHY PRO</h2>
+ <small>9-СЫНЫП • §24 • BY AIARU</small>
+ <nav id="nav"></nav>
+ <div class="side-bottom">
+  <button id="fullscreen" class="side-btn primary">⛶ Толық экран</button>
+  <button id="timerToggle" class="side-btn">▶ Таймерді бастау</button>
+  <button id="timerReset" class="side-btn">↺ Таймерді жаңарту</button>
+  <label>Масштаб: <b id="zoomValue">100%</b></label>
+  <input id="zoom" type="range" min="25" max="300" step="25" value="100">
+  <div class="author">BY AIARU</div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <strong>🌍 GEOGRAPHY PRO — §24</strong>
+  <div class="top-right">
+   <div class="timer" id="timer">45:00</div>
+   <div class="clock" id="clock">--:--:--</div>
+  </div>
+ </header>
+ <div class="progress"><div id="progress"></div></div>
+ <article class="slide" id="slide"></article>
+ <footer class="footer">
+  <span id="pageNumber">01 / 09</span>
+  <b>BY AIARU</b>
+  <div>
+   <button id="prev">← Артқа</button>
+   <button id="next" class="primary">Келесі →</button>
+  </div>
+ </footer>
+</main>
+
+<button id="openBoard">✏️ Интерактивті тақта</button>
+
+<div id="board" class="board">
+ <canvas id="boardCanvas"></canvas>
+ <div class="board-tools">
+  <button id="pen" class="selected">✏️ Қалам</button>
+  <button id="eraser">Өшіргіш</button>
+  <button class="color selected" data-color="#173448" style="background:#173448"> </button>
+  <button class="color" data-color="#e0444d" style="background:#e0444d"> </button>
+  <button class="color" data-color="#217de0" style="background:#217de0"> </button>
+  <button class="color" data-color="#14a17c" style="background:#14a17c"> </button>
+  <button class="color" data-color="#e9ae21" style="background:#e9ae21"> </button>
+  <input id="penSize" type="range" min="2" max="35" value="5">
+  <button id="undo">↶ Қайтару</button>
+  <button id="clearBoard">🗑 Тазалау</button>
+  <button id="saveBoard">💾 PNG</button>
+  <button id="closeBoard">✕ Жабу</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+
+const students=[
+ "Айару","Марзия","Б. Камила","Т. Камила",
+ "Інжу","Іңкәр","Таңшолпан","Ясин",
+ "Мұхаммедәмин","Алижан","Азамат",
+ "Мұстафа","Моханнад"
+];
+
+const sections=[
+ ["🏠","Басты бет"],
+ ["🌍","Қазақстан климаты"],
+ ["🗺️","Климаттық карталар"],
+ ["📊","Климаттық мәліметтер"],
+ ["🌡️","Климаттық зертхана"],
+ ["🎲","Кім жылдам?"],
+ ["🔎","Географиялық детектив"],
+ ["✅","Интерактивті тест"],
+ ["🏅","Бағалау және үй жұмысы"]
+];
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function formula(s){return `<div class="formula">${s}</div>`}
+function frac(a,b){
+ return `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+}
+
+/* СЫЗБАЛАР */
+function illustration(type){
+ if(type==="mountain")return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 430" role="img" aria-label="Таулар мен ауа массалары">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1">
+ <stop stop-color="#95d6fc"/>
+ <stop offset="1" stop-color="#eefbff"/>
+ </linearGradient></defs>
+ <rect width="900" height="430" rx="22" fill="url(#sky)"/>
+ <path d="M0 355 L260 140 L405 300 L555 100 L900 360Z" fill="#85aeb9"/>
+ <path d="M165 220 L260 140 L325 226 L264 207 L230 215Z" fill="#fff"/>
+ <path d="M478 185 L555 100 L632 185 L567 160 L537 175Z" fill="#fff"/>
+ <path d="M35 320 Q180 300 235 230" fill="none" stroke="#267fbd" stroke-width="9"/>
+ <path d="M235 230 l-36 3 22 30Z" fill="#267fbd"/>
+ <g fill="#fff">
+ <ellipse cx="135" cy="110" rx="90" ry="27"/>
+ <ellipse cx="180" cy="90" rx="65" ry="34"/>
+ <ellipse cx="650" cy="80" rx="85" ry="28"/>
+ </g>
+ <text x="35" y="45" font-size="29" fill="#185a84" font-weight="bold">Таудың климатқа әсері</text>
+ <text x="40" y="370" font-size="22" fill="#23556c">Ылғалды ауа жоғары көтеріледі</text>
+ </svg>
+ <figcaption>Таулар ауа қозғалысына, жауын-шашынға және температураға әсер етеді.</figcaption>
+ </figure>`;
+
+ if(type==="kazakhstan")return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 460" role="img" aria-label="Қазақстан аумағының шартты климаттық сызбасы">
+ <rect width="900" height="460" rx="22" fill="#eef9ff"/>
+ <path d="M120 190 L190 135 275 160 332 95 450 115 515 88 617 142 740 128 799 203 745 281 642 305 550 352 418 329 325 366 210 300 120 264Z"
+ fill="#d4eac0" stroke="#398c72" stroke-width="5"/>
+ <path d="M180 205 Q460 165 720 208" stroke="#edbd62" stroke-width="7" fill="none" stroke-dasharray="15 11"/>
+ <path d="M255 280 Q450 240 665 278" stroke="#dc9856" stroke-width="7" fill="none" stroke-dasharray="15 11"/>
+ <text x="450" y="188" font-size="34" text-anchor="middle" fill="#296b64" font-weight="bold">ҚАЗАҚСТАН</text>
+ <text x="450" y="221" font-size="22" text-anchor="middle" fill="#406f72">Шартты сызба</text>
+ <text x="450" y="51" font-size="25" text-anchor="middle" fill="#3577a1">СОЛТҮСТІК</text>
+ <text x="450" y="424" font-size="25" text-anchor="middle" fill="#bc7b3d">ОҢТҮСТІК</text>
+ </svg>
+ <figcaption>Оқытуға арналған шартты сызба: нақты климаттық карта немесе өлшенген изотермалар емес.</figcaption>
+ </figure>`;
+
+ return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 390" role="img" aria-label="Ауа райы элементтері">
+ <rect width="900" height="390" rx="22" fill="#eaf7fd"/>
+ <circle cx="165" cy="145" r="70" fill="#f9be52"/>
+ <g stroke="#f6b53f" stroke-width="9">
+ <path d="M165 30 V55 M165 235 V260 M50 145 H75 M255 145 H280"/>
+ </g>
+ <g fill="#fff" stroke="#c5dfe8" stroke-width="3">
+ <ellipse cx="510" cy="145" rx="130" ry="54"/>
+ <ellipse cx="465" cy="110" rx="75" ry="50"/>
+ <ellipse cx="570" cy="113" rx="88" ry="50"/>
+ </g>
+ <path d="M430 230 l-20 45 M510 230 l-20 45 M590 230 l-20 45"
+ stroke="#398bd0" stroke-width="9" stroke-linecap="round"/>
+ <text x="165" y="326" text-anchor="middle" fill="#b87922" font-size="28">Температура</text>
+ <text x="520" y="326" text-anchor="middle" fill="#29709f" font-size="28">Жауын-шашын</text>
+ </svg>
+ <figcaption>Климатты сипаттайтын негізгі элементтер: температура және жауын-шашын.</figcaption>
+ </figure>`;
+}
+
+const plan=[
+ ["3 минут","Кіріспе және оқу мақсаты"],
+ ["10 минут","Қазақстан климатының ерекшеліктері"],
+ ["5 минут","Климаттық карталар мен шартты белгілер"],
+ ["7 минут","Климаттық мәліметтер мен есептер"],
+ ["8 минут","Зертхана және жеке тапсырмалар"],
+ ["7 минут","Интерактивті тест"],
+ ["3 минут","Қорытынды, бағалау"],
+ ["2 минут","Жазбаша үй тапсырмасы"]
+];
+
+/* 1. БАСТЫ БЕТ */
+function home(){
+ return `
+ <div class="card hero">
+ <span class="eyebrow">9-СЫНЫП • ГЕОГРАФИЯ • §24</span>
+ <h1>🌍 Қазақстанның климаты: зерттеулер, географиялық карталар және мәліметтер базасы</h1>
+ <p>Қазақстанның климаттық ерекшеліктерін, климатты зерттеу әдістерін, климатограммаларды және географиялық деректерді талдауды үйренеміз.</p>
+ <div class="chips">
+  <span class="chip">⏱ 45 минут</span>
+  <span class="chip">👥 13 оқушы</span>
+  <span class="chip">🗺️ Карталар</span>
+  <span class="chip">📊 Мәліметтер</span>
+ </div></div>
+ ${illustration("kazakhstan")}
+ <div class="card blue">
+  <h2>🎯 Сабақ мақсаты</h2>
+  <p>Қазақстанның климатын қалыптастыратын факторларды сипаттау, климаттық карталар мен мәліметтер базасын пайдалану, климатограммаларды талдау және климат көрсеткіштерін есептеу.</p>
+ </div>
+ <div class="card">
+ <h2>📋 45 минуттық сабақ жоспары</h2>
+ ${plan.map(p=>`<div class="plan"><strong>${p[0]}</strong><span>${p[1]}</span></div>`).join("")}
+ </div>
+ <button class="action primary" data-go="1">Сабақты бастау →</button>`;
+}
+
+/* 2. КЛИМАТ */
+function climate(){
+ return `
+ <span class="eyebrow">01 • ЖАҢА ТАҚЫРЫП</span>
+ <h1>🌤️ Қазақстанның климаты</h1>
+ <div class="card">
+ <h2>Климат дегеніміз не?</h2>
+ <p><b>Климат</b> — белгілі бір жерге тән ауа райының ұзақ жылдар бойғы орташа жағдайы мен өзгергіштігінің жиынтығы.</p>
+ <p><b>Ауа райы</b> — белгілі бір уақыттағы атмосфераның жағдайы. Ауа райы тез өзгеруі мүмкін, ал климат көпжылдық бақылаулар нәтижесінде сипатталады.</p>
+ <div class="note"><b>Дәптерге:</b> Қазақстанның климаты негізінен шұғыл континенттік. Оның ерекшеліктері — жыл мезгілдерінің температуралық айырмашылығының үлкендігі және көптеген жазық өңірлерде жауын-шашынның салыстырмалы аз болуы.</div>
+ </div>
+ ${illustration("weather")}
+ <div class="grid">
+ <div class="card green">
+  <h2>☀️ Күн радиациясы</h2>
+  <p>Күннен келетін энергия жер бетінің қызуына әсер етеді. Географиялық ендік пен маусымға байланысты Күн радиациясы өзгереді.</p>
+ </div>
+ <div class="card blue">
+  <h2>🌬️ Атмосфера циркуляциясы</h2>
+  <p>Ауа массаларының қозғалысы жылу мен ылғалдың таралуына әсер етеді. Циклондар мен антициклондар ауа райын өзгертеді.</p>
+ </div>
+ <div class="card peach">
+  <h2>⛰️ Жер бедері</h2>
+  <p>Таулар ауа ағындарын бөгеп, жауын-шашынның таралуына және биіктік бойынша температураның өзгеруіне ықпал етеді.</p>
+ </div>
+ <div class="card green">
+  <h2>🌊 Мұхиттан қашықтық</h2>
+  <p>Қазақстанның Еуразия құрлығының ішкі бөлігінде орналасуы климаттың континенттілігін күшейтеді.</p>
+ </div>
+ </div>
+ ${illustration("mountain")}`;
+}
+
+/* 3. КАРТАЛАР */
+function maps(){
+ return `
+ <span class="eyebrow">02 • КАРТОГРАФИЯ</span>
+ <h1>🗺️ Климаттық карталар</h1>
+ <div class="card">
+ <h2>Климаттық карта не көрсетеді?</h2>
+ <p>Климаттық карталар температураның, жауын-шашынның, желдің және басқа климат көрсеткіштерінің аумақ бойынша таралуын көрсетеді.</p>
+ <p><b>Изотерма</b> — температурасы бірдей нүктелерді біріктіретін сызық.</p>
+ <p><b>Изогиета</b> — жауын-шашын мөлшері бірдей нүктелерді біріктіретін сызық.</p>
+ <p>Картадағы түстер, сызықтар және шартты белгілер оның легендасы арқылы түсіндіріледі.</p>
+ </div>
+ ${illustration("kazakhstan")}
+ <div class="card blue">
+ <h2>Қазақстан климатының аумақтық ерекшеліктері</h2>
+ <p><b>Солтүстікте</b> қыс әдетте суығырақ, ал оңтүстікке қарай жазғы жылу қоры көбейеді.</p>
+ <p><b>Таулы аумақтарда</b> биіктеген сайын температура көбіне төмендейді, ал жауын-шашын мөлшері беткейдің орналасуына байланысты өзгереді.</p>
+ <p><b>Шөл және шөлейт аймақтарда</b> жауын-шашын салыстырмалы аз, булану мүмкіндігі жоғары болады.</p>
+ <div class="note">Бұл сызба картамен жұмыс істеудің үлгісі. Нақты изотермалар мен изогиеталарды анықтау үшін оқулықтағы климаттық картаны пайдаланыңдар.</div>
+ </div>
+ <div class="card">
+ <h2>🔍 Картамен жұмыс</h2>
+ <p>1. Қаңтар және шілде айларының температура карталарын салыстыр.</p>
+ <p>2. Жауын-шашын көп түсетін таулы аймақтарды анықта.</p>
+ <p>3. Қазақстанның солтүстігі мен оңтүстігінің климатын салыстыр.</p>
+ <button class="action primary" data-answer="mapAnswer">👁 Үлгі жауапты көрсету</button>
+ <div class="answer" id="mapAnswer" hidden>
+ <p>Оңтүстікке қарай жылу мөлшері жалпы артады. Таулардың көптеген беткейлерінде орографиялық жауын-шашын байқалады. Солтүстікте қыс суығырақ және жыл мезгілдерінің айырмашылығы айқын.</p>
+ </div>
+ </div>`;
+}
+
+/* 4. МӘЛІМЕТТЕР */
+const sampleTemp=[-12,-10,-3,8,16,22,25,23,16,7,-3,-10];
+const sampleRain=[18,18,23,27,32,25,23,19,17,24,25,20];
+const months=["Қаң","Ақп","Нау","Сәу","Мам","Мау","Шіл","Там","Қыр","Қаз","Қар","Жел"];
+
+function average(a){
+ return a.reduce((s,x)=>s+x,0)/a.length;
+}
+function diagramChart(){
+ const bars=sampleRain.map((v,i)=>{
+  const h=v*4.5,x=70+i*63;
+  return `<rect x="${x}" y="${300-h}" width="30" height="${h}" rx="5" fill="#56a7df"/>
+   <text x="${x+15}" y="327" text-anchor="middle" font-size="18" fill="#315d77">${months[i]}</text>`;
+ }).join("");
+ const points=sampleTemp.map((t,i)=>
+  `${85+i*63},${165-t*4.4}`).join(" ");
+ return `
+ <figure class="figure">
+ <svg viewBox="0 0 900 360" role="img" aria-label="Климатограмма үлгісі">
+ <rect width="900" height="360" rx="18" fill="#f3faff"/>
+ <line x1="50" y1="300" x2="860" y2="300" stroke="#8da9b9" stroke-width="2"/>
+ <line x1="50" y1="60" x2="50" y2="300" stroke="#8da9b9" stroke-width="2"/>
+ ${bars}
+ <polyline points="${points}" fill="none" stroke="#e66d46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ ${sampleTemp.map((t,i)=>`<circle cx="${85+i*63}" cy="${165-t*4.4}" r="6" fill="#e66d46"/>`).join("")}
+ <text x="90" y="43" font-size="22" fill="#cb603b">● Температура</text>
+ <text x="355" y="43" font-size="22" fill="#327dbb">■ Жауын-шашын</text>
+ </svg>
+ <figcaption>Оқу үшін құрастырылған климатограмма. Бұл нақты метеостанцияның өлшемдері емес.</figcaption>
+ </figure>`;
+}
+function dataPage(){
+ return `
+ <span class="eyebrow">03 • МӘЛІМЕТТЕРДІ ТАЛДАУ</span>
+ <h1>📊 Климаттық мәліметтер базасы</h1>
+ <div class="card">
+ <h2>Метеорологиялық мәліметтер</h2>
+ <p>Климатты зерттеу үшін температура, жауын-шашын, атмосфералық қысым, жел жылдамдығы және ылғалдылық сияқты көрсеткіштер ұзақ уақыт бойы бақыланады.</p>
+ <p>Бақылау нәтижелері кестелерде, климатограммаларда, электрондық деректер базаларында және географиялық ақпараттық жүйелерде (ГАЖ) сақталып, талданады.</p>
+ </div>
+ ${diagramChart()}
+ <div class="card">
+ <h2>📋 12 айлық оқу деректері</h2>
+ <div style="overflow-x:auto">
+ <table class="data-table">
+ <thead><tr><th>Ай</th><th>Температура, °C</th><th>Жауын-шашын, мм</th></tr></thead>
+ <tbody>${months.map((m,i)=>`<tr><td>${m}</td><td>${sampleTemp[i]}</td><td>${sampleRain[i]}</td></tr>`).join("")}</tbody>
+ </table></div>
+ <p style="font-size:.7em;color:#577584">Ескерту: кесте көрсеткіштері есептеу тәжірибесіне арналған шартты мәндер.</p>
+ </div>
+ <div class="card">
+ <h2>🧮 Климат көрсеткіштерін есептеу</h2>
+ <p><b>Орташа температура</b> — айлық температуралардың қосындысын ай санына бөлу.</p>
+ ${formula("T<sub>орташа</sub> = "+frac("T₁ + T₂ + … + T₁₂","12"))}
+ <p><b>Жылдық температура амплитудасы</b> — ең жылы және ең суық айдың орташа температураларының айырмасы.</p>
+ ${formula("A = T<sub>max</sub> − T<sub>min</sub>")}
+ <p><b>Жылдық жауын-шашын</b> — 12 айдағы жауын-шашын мөлшерінің қосындысы.</p>
+ <button class="action primary" data-answer="dataAnswer">👁 Есептеу нәтижесін көрсету</button>
+ <div class="answer" id="dataAnswer" hidden>
+ <p>Жылдық орташа температура: <b>${average(sampleTemp).toFixed(2).replace(".",",")} °C</b></p>
+ <p>Температура амплитудасы: <b>${Math.max(...sampleTemp)-Math.min(...sampleTemp)} °C</b></p>
+ <p>Жылдық жауын-шашын: <b>${sampleRain.reduce((a,b)=>a+b,0)} мм</b></p>
+ </div></div>`;
+}
+
+/* 5. ЗЕРТХАНА */
+function lab(){
+ return `
+ <span class="eyebrow">04 • ИНТЕРАКТИВТІ ТӘЖІРИБЕ</span>
+ <h1>🌡️ Климаттық зертхана</h1>
+ <div class="card">
+ <h2>Температура амплитудасын анықта</h2>
+ <p>Ең жылы ай температурасы: <b id="warmValue">25 °C</b></p>
+ <input id="warm" type="range" min="0" max="45" value="25" style="width:100%">
+ <p>Ең суық ай температурасы: <b id="coldValue">−12 °C</b></p>
+ <input id="cold" type="range" min="-40" max="0" value="-12" style="width:100%">
+ ${formula("A = T<sub>max</sub> − T<sub>min</sub>")}
+ <div class="answer"><b>Нәтиже: <span id="ampResult">37 °C</span></b></div>
+ <button class="action" id="labReset">↺ Бастапқы мәндер</button>
+ </div>
+ <div class="card green">
+ <h2>📈 Нені байқадың?</h2>
+ <p>Ең жылы және ең суық ай арасындағы температура айырмашылығы артқан сайын жылдық амплитуда үлкейеді.</p>
+ <p>Үлкен жылдық амплитуда — континенттік климаттың маңызды белгілерінің бірі.</p>
+ </div>`;
+}
+
+/* 6. КІМ ЖЫЛДАМ */
+const quickQuestions=[
+ ["Климат дегеніміз не?","Белгілі бір жердегі ауа райының ұзақ жылдар бойғы орташа жағдайы мен өзгергіштігі."],
+ ["Қазақстан климатының негізгі ерекшелігі қандай?","Шұғыл континенттілік."],
+ ["Изотерма дегеніміз не?","Температурасы бірдей нүктелерді біріктіретін сызық."],
+ ["Изогиета дегеніміз не?","Жауын-шашын мөлшері бірдей нүктелерді біріктіретін сызық."],
+ ["Жылдық температура амплитудасы қалай табылады?","Ең жылы және ең суық ай температураларының айырмасы арқылы."],
+ ["Климатограмма нені көрсетеді?","Температура мен жауын-шашынның айлар бойынша өзгеруін."],
+ ["Қазақстанда климат неге континенттік?","Мұхиттардан алыстығы және құрлықтың ішкі бөлігінде орналасуы әсер етеді."],
+ ["Ауа райы мен климаттың айырмашылығы?","Ауа райы қысқа мерзімді жағдай, климат — ұзақ мерзімді сипаттама."],
+ ["Таулар климатқа қалай әсер етеді?","Ауа массаларына, температура мен жауын-шашынның таралуына әсер етеді."],
+ ["Күн радиациясы дегеніміз не?","Күннен келетін сәулелік энергия."],
+ ["Метеостанцияда не өлшенеді?","Температура, қысым, жауын-шашын, жел және басқа көрсеткіштер."],
+ ["ГАЖ нені білдіреді?","Географиялық ақпараттық жүйе."],
+ ["Жылдық жауын-шашын қалай анықталады?","12 айлық жауын-шашын мөлшерлерін қосу арқылы."]
+];
+let quickOrder=[],quickIndex=-1,quickShown=false;
+function shuffled(){
+ const a=Array.from({length:students.length},(_,i)=>i);
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function quick(){
+ const id=quickIndex<0?null:quickOrder[quickIndex];
+ return `
+ <span class="eyebrow">05 • ЖЕКЕ ТАПСЫРМА</span>
+ <h1>🎲 Кім жылдам?</h1>
+ <p>13 оқушы кездейсоқ таңдалады. Есімдер қайталанбайды.</p>
+ <div class="card">
+ ${id===null?`<h2>🎯 Оқушы таңдауға дайын</h2>`:`
+ <div class="student-name">${esc(students[id])}</div>
+ <h2>${esc(quickQuestions[id][0])}</h2>
+ ${quickShown?`<div class="answer">${esc(quickQuestions[id][1])}</div>`:""}`}
+ <div class="actions">
+ <button id="quickNext" class="action primary" ${quickIndex===12?"disabled":""}>🎲 Келесі оқушы</button>
+ <button id="quickReveal" class="action" ${id===null?"disabled":""}>${quickShown?"🙈 Жасыру":"👁 Жауапты көрсету"}</button>
+ <button id="quickReset" class="action">↺ Қайта бастау</button>
+ </div></div>
+ <div class="card"><h3>Оқушылар</h3><div class="pills">
+ ${students.map((n,i)=>`<span class="pill ${quickOrder.slice(0,quickIndex+1).includes(i)?"done":""}">${esc(n)}</span>`).join("")}
+ </div></div>`;
+}
+
+/* 7. ДЕТЕКТИВ */
+const detectiveTasks=[
+ ["Айару","Қаңтарда −18 °C, шілдеде +24 °C. Амплитуданы тап.","24 − (−18) = 42 °C."],
+ ["Марзия","Қаңтарда −12 °C, шілдеде +27 °C. Амплитуданы тап.","27 − (−12) = 39 °C."],
+ ["Б. Камила","Бір айда 18 мм, келесі айда 24 мм жауын-шашын түсті. Қосындысы?","18 + 24 = 42 мм."],
+ ["Т. Камила","Температурасы бірдей нүктелерді картада қалай біріктіреді?","Изотермалар арқылы."],
+ ["Інжу","Жауын-шашынның бірдей мөлшерін көрсететін сызық қалай аталады?","Изогиета."],
+ ["Іңкәр","Қазақстанда мұхиттан қашықтық қандай климаттық ерекшелік тудырады?","Континенттілікті күшейтеді."],
+ ["Таңшолпан","−8 °C, −4 °C, +2 °C көрсеткіштерінің орташа мәнін есепте.","(−8 − 4 + 2) / 3 ≈ −3,33 °C."],
+ ["Ясин","Айлық жауын-шашын 10, 15 және 25 мм. Барлығы қанша?","50 мм."],
+ ["Мұхаммедәмин","Неліктен таулы жерлерде температура биіктікпен өзгереді?","Биіктеген сайын ауа температурасы әдетте төмендейді."],
+ ["Алижан","Солтүстік пен оңтүстік климатын қандай карталармен салыстыруға болады?","Температура, жауын-шашын және климаттық аудандастыру карталарымен."],
+ ["Азамат","Жергілікті климаттың өзгерісін зерттеу үшін не қажет?","Ұзақ мерзімді, сапасы тексерілген метеорологиялық деректер қажет."],
+ ["Мұстафа","Климатограммадағы бағандар әдетте нені көрсетеді?","Айлық жауын-шашын мөлшерін."],
+ ["Моханнад","Климатограммадағы сызық әдетте нені көрсетеді?","Айлық орташа температураның өзгеруін."]
+];
+let detIndex=0,detShown=false,detDone=new Set();
+function detective(){
+ const x=detectiveTasks[detIndex];
+ return `
+ <span class="eyebrow">06 • ГЕОГРАФИЯЛЫҚ ДЕТЕКТИВ</span>
+ <h1>🔎 Жеке тапсырмалар</h1>
+ <div class="card">
+ <span class="eyebrow">ТАПСЫРМА ${detIndex+1}/13</span>
+ <div class="student-name">${esc(x[0])}</div>
+ <h2>${esc(x[1])}</h2>
+ <button class="action primary" id="detReveal">${detShown?"🙈 Жауапты жасыру":"👁 Жауапты көрсету"}</button>
+ ${detShown?`<div class="answer"><h3>✅ Шешуі немесе түсіндірмесі</h3><p>${esc(x[2])}</p></div>`:""}
+ <div class="actions">
+  <button class="action" id="detDone">✓ Орындалды</button>
+  <button class="action" id="detPrev">← Алдыңғы</button>
+  <button class="action" id="detNext">Келесі →</button>
+ </div></div>
+ <div class="card"><h3>Оқушыны таңда</h3><div class="pills">
+ ${students.map((n,i)=>`<button class="pill ${detDone.has(i)?"done":""} ${detIndex===i?"active":""}" data-det="${i}">${esc(n)}</button>`).join("")}
+ </div></div>`;
+}
+
+/* 8. ТЕСТ */
+const quiz=[
+ ["Климат дегеніміз не?",["Бір күнгі ауа райы","Ауа райының көпжылдық сипаттамасы","Тек жауын","Тек жел"],1],
+ ["Қазақстан климатының басты сипаты?",["Мұхиттық","Тропиктік ылғалды","Шұғыл континенттік","Экваторлық"],2],
+ ["Изотерма нені біріктіреді?",["Температурасы бірдей нүктелерді","Қысымы бірдей нүктелерді","Жолдарды","Өзендерді"],0],
+ ["Изогиета нені көрсетеді?",["Жел бағытын","Ауа қысымын","Биіктікті","Жауын-шашын мөлшерін"],3],
+ ["Температура амплитудасы қалай табылады?",["Қосу","Ең үлкен мен ең кіші мәннің айырмасы","Көбейту","Бөлу"],1],
+ ["Климатограммадағы сызық көбіне нені көрсетеді?",["Топырақты","Өсімдікті","Температураны","Халықты"],2],
+ ["Жылдық жауын-шашын мөлшерін қалай есептейді?",["12 айдың көрсеткішін қосады","Бір айды алады","Температураны көбейтеді","Болжайды"],0],
+ ["ГАЖ деген не?",["Геологиялық аймақ","Графикалық аспап","Гидрологиялық зертхана","Географиялық ақпараттық жүйе"],3],
+ ["Таулар климатқа әсер ете ме?",["Жоқ","Иә, температура мен жауын-шашынға әсер етеді","Тек желге","Тек бұлтқа"],1],
+ ["Климатты зерттеуде не маңызды?",["Бір күн","Бір сағат","Көпжылдық бақылау","Бір сурет"],2]
+];
+let quizIndex=0,quizAnswers=Array(10).fill(null);
+function test(){
+ const item=quiz[quizIndex],selected=quizAnswers[quizIndex];
+ const score=quizAnswers.filter((a,i)=>a===quiz[i][2]).length;
+ return `
+ <span class="eyebrow">07 • ИНТЕРАКТИВТІ ТЕСТ</span>
+ <h1>✅ Білімді тексеру</h1>
+ <div class="card">
+ <p>Сұрақ: <b>${quizIndex+1}/10</b> · Дұрыс: <b>${score}</b></p>
+ <h2>${esc(item[0])}</h2>
+ ${item[1].map((a,i)=>`<button class="option ${selected!==null?(i===item[2]?"correct":i===selected?"wrong":""):""}"
+ data-answer="${i}" ${selected!==null?"disabled":""}>${"ABCD"[i]}. ${esc(a)}</button>`).join("")}
+ ${selected!==null?`<div class="answer">Дұрыс жауап: ${esc(item[1][item[2]])}</div>`:""}
+ <div class="actions">
+ <button class="action" id="testPrev">← Алдыңғы</button>
+ <button class="action primary" id="testNext">Келесі →</button>
+ <button class="action" id="testReset">↺ Қайта бастау</button>
+ </div></div>
+ ${quizAnswers.every(x=>x!==null)?`<div class="card green"><h2>🏆 Нәтиже: ${score}/10</h2></div>`:""}
+ <div class="pills">${quiz.map((_,i)=>`<button data-test-index="${i}" class="pill ${quizAnswers[i]!==null?"done":""} ${quizIndex===i?"active":""}">${i+1}</button>`).join("")}</div>`;
+}
+
+/* 9. БАҒАЛАУ */
+let grades={};
+try{grades=JSON.parse(localStorage.getItem("geo24_aiaru_grades")||"{}")}catch{}
+function gradeLabel(v){
+ if(v===undefined||v==="")return "Бағаланбаған";
+ return v>=90?"Өте жақсы":v>=75?"Жақсы":"Қанағаттанарлық";
+}
+function finalPage(){
+ return `
+ <span class="eyebrow">08 • ҚОРЫТЫНДЫ</span>
+ <h1>🏅 Жеке бағалау</h1>
+ <div class="card">
+ ${students.map((n,i)=>`
+ <div class="grade-line">
+  <b>${esc(n)}</b>
+  <input type="number" min="55" max="100" step="1" placeholder="55–100" data-grade="${i}" value="${grades[i]??""}">
+  <span class="grade-label">${gradeLabel(grades[i])}</span>
+ </div>`).join("")}
+ <div class="actions"><button class="action primary" id="exportGrades">⬇ CSV сақтау</button></div>
+ </div>
+ <div class="card blue">
+ <h2>📝 Үй тапсырмасы</h2>
+ <p><b>1.</b> §24 тақырыбы бойынша 8–10 сөйлемдік конспект жаз.</p>
+ <p><b>2.</b> Қазақстан климатына әсер ететін төрт факторды кестеге түсір.</p>
+ <p><b>3.</b> Қаңтар −15 °C, шілде +25 °C болса, температура амплитудасын есепте.</p>
+ <p><b>4.</b> Климатограмма мен климаттық картаның айырмашылығы туралы 5 сөйлем жаз.</p>
+ </div>
+ <div class="card hero" style="text-align:center">
+ <h1>🌍 Назарларыңызға рақмет!</h1>
+ <h2>BY AIARU</h2>
+ </div>`;
+}
+
+/* НАВИГАЦИЯ */
+const views=[home,climate,maps,dataPage,lab,quick,detective,test,finalPage];
+let page=0;
+$("nav").innerHTML=sections.map((x,i)=>
+ `<button data-go="${i}">${x[0]} ${x[1]}</button>`).join("");
+
+function render(){
+ $("slide").innerHTML=views[page]();
+ document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("active",i===page));
+ $("pageNumber").textContent=String(page+1).padStart(2,"0")+" / "+String(views.length).padStart(2,"0");
+ $("progress").style.width=((page+1)/views.length*100)+"%";
+ $("prev").disabled=page===0;
+ $("next").disabled=page===views.length-1;
+ if(page===4)updateLab();
+}
+function go(i){
+ if(i<0||i>=views.length)return;
+ page=i;render();
+ window.scrollTo(0,0);
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ $("sidebar").classList.remove("open");
+}
+$("prev").onclick=()=>go(page-1);
+$("next").onclick=()=>go(page+1);
+
+document.addEventListener("click",e=>{
+ const goto=e.target.closest("[data-go]");
+ if(goto){go(Number(goto.dataset.go));return}
+ const answer=e.target.closest("[data-answer]");
+ if(answer){
+  if(answer.classList.contains("option")){
+   if(quizAnswers[quizIndex]===null){
+    quizAnswers[quizIndex]=Number(answer.dataset.answer);render();
+   }
+  }else{
+   const box=$(answer.dataset.answer);
+   if(box){
+    box.hidden=!box.hidden;
+    answer.textContent=box.hidden?"👁 Үлгі жауапты көрсету":"🙈 Жауапты жасыру";
+   }
+  }
+  return;
+ }
+ const det=e.target.closest("[data-det]");
+ if(det){detIndex=Number(det.dataset.det);detShown=false;render();return}
+ const testNo=e.target.closest("[data-test-index]");
+ if(testNo){quizIndex=Number(testNo.dataset.testIndex);render();return}
+});
+
+$("slide").addEventListener("click",e=>{
+ const id=e.target.id;
+ if(id==="quickNext"){
+  if(!quickOrder.length){quickOrder=shuffled();quickIndex=-1}
+  if(quickIndex<12)quickIndex++;
+  quickShown=false;render();
+ }
+ if(id==="quickReveal"){quickShown=!quickShown;render()}
+ if(id==="quickReset"){quickOrder=[];quickIndex=-1;quickShown=false;render()}
+ if(id==="detReveal"){detShown=!detShown;render()}
+ if(id==="detDone"){detDone.has(detIndex)?detDone.delete(detIndex):detDone.add(detIndex);render()}
+ if(id==="detPrev"){detIndex=Math.max(0,detIndex-1);detShown=false;render()}
+ if(id==="detNext"){detIndex=Math.min(12,detIndex+1);detShown=false;render()}
+ if(id==="testPrev"){quizIndex=Math.max(0,quizIndex-1);render()}
+ if(id==="testNext"){quizIndex=Math.min(9,quizIndex+1);render()}
+ if(id==="testReset"){quizIndex=0;quizAnswers=Array(10).fill(null);render()}
+ if(id==="exportGrades")exportGrades();
+ if(id==="labReset"){
+  $("warm").value=25;$("cold").value=-12;updateLab();
+ }
+});
+
+function updateLab(){
+ if(!$("warm"))return;
+ const warm=Number($("warm").value),cold=Number($("cold").value);
+ $("warmValue").textContent=warm+" °C";
+ $("coldValue").textContent=cold+" °C";
+ $("ampResult").textContent=(warm-cold)+" °C";
+}
+$("slide").addEventListener("input",e=>{
+ if(["warm","cold"].includes(e.target.id))updateLab();
+});
+$("slide").addEventListener("change",e=>{
+ const input=e.target.closest("[data-grade]");
+ if(!input)return;
+ const i=Number(input.dataset.grade),v=input.value;
+ if(v==="")delete grades[i];
+ else{
+  const n=Number(v);
+  if(!Number.isInteger(n)||n<55||n>100){
+   alert("55–100 аралығындағы бүтін сан енгіз.");
+   input.value=grades[i]??"";return;
+  }
+  grades[i]=n;
+ }
+ localStorage.setItem("geo24_aiaru_grades",JSON.stringify(grades));
+ input.parentElement.querySelector(".grade-label").textContent=gradeLabel(grades[i]);
+});
+function exportGrades(){
+ const rows=[["Оқушы","Балл"],...students.map((n,i)=>[n,grades[i]??""])];
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=url;a.download="GEOGRAPHY-24-AIARU.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ПАНЕЛЬ ЖӘНЕ ЭКРАН */
+$("hidePanel").onclick=()=>{
+ document.body.classList.add("panel-hidden");
+ $("sidebar").classList.remove("open");
+};
+$("restorePanel").onclick=()=>{
+ if(innerWidth<=1000){
+  $("sidebar").classList.toggle("open");
+ }else{
+  document.body.classList.remove("panel-hidden");
+ }
+};
+$("fullscreen").onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch{alert("F11 батырмасын қолданып көріңіз.")}
+};
+document.addEventListener("fullscreenchange",()=>{
+ $("fullscreen").textContent=document.fullscreenElement?"⛶ Толық экраннан шығу":"⛶ Толық экран";
+});
+$("zoom").oninput=e=>{
+ const v=Number(e.target.value);
+ document.documentElement.style.setProperty("--scale",v/100);
+ $("zoomValue").textContent=v+"%";
+};
+
+/* ТАЙМЕР */
+let remaining=2700,running=false,endsAt=0;
+function tick(){
+ const sec=running?Math.max(0,Math.ceil((endsAt-Date.now())/1000)):remaining;
+ if(running&&sec===0){running=false;remaining=0;alert("45 минут аяқталды!")}
+ $("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+
+ String(sec%60).padStart(2,"0");
+ $("timerToggle").textContent=running?"⏸ Таймерді тоқтату":"▶ Таймерді бастау";
+ $("clock").textContent=new Intl.DateTimeFormat("kk-KZ",{
+  timeZone:"Asia/Almaty",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+ }).format(new Date());
+}
+$("timerToggle").onclick=()=>{
+ if(running){remaining=Math.max(0,Math.ceil((endsAt-Date.now())/1000));running=false}
+ else if(remaining>0){endsAt=Date.now()+remaining*1000;running=true}
+ tick();
+};
+$("timerReset").onclick=()=>{
+ if(confirm("Таймерді жаңартасыз ба?")){remaining=2700;running=false;tick()}
+};
+setInterval(tick,1000);
+
+/* СУРЕТ САЛУ ТАҚТАСЫ */
+(function(){
+ const board=$("board"),canvas=$("boardCanvas"),ctx=canvas.getContext("2d");
+ let strokes=[],active=null,drawing=false,color="#173448",size=5,eraser=false;
+ function redraw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  ctx.clearRect(0,0,w,h);ctx.fillStyle="white";ctx.fillRect(0,0,w,h);
+  for(const stroke of strokes){
+   const pts=stroke.points;if(!pts.length)continue;
+   ctx.lineCap="round";ctx.lineJoin="round";
+   ctx.lineWidth=stroke.size;ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;
+   ctx.beginPath();
+   if(pts.length===1){
+    ctx.arc(pts[0].x*w,pts[0].y*h,stroke.size/2,0,Math.PI*2);ctx.fill();
+   }else{
+    pts.forEach((p,i)=>i?ctx.lineTo(p.x*w,p.y*h):ctx.moveTo(p.x*w,p.y*h));
+    ctx.stroke();
+   }
+  }
+ }
+ function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));
+  canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);redraw();
+ }
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+  y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};
+ }
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  drawing=true;canvas.setPointerCapture(e.pointerId);
+  active={color:eraser?"white":color,size:eraser?size*5:size,points:[point(e)]};
+  strokes.push(active);redraw();
+ };
+ canvas.onpointermove=e=>{
+  if(!drawing||!active)return;
+  active.points.push(point(e));redraw();
+ };
+ const stop=()=>{drawing=false;active=null};
+ canvas.onpointerup=stop;canvas.onpointercancel=stop;canvas.onlostpointercapture=stop;
+ $("openBoard").onclick=()=>{board.classList.add("visible");resize()};
+ $("closeBoard").onclick=()=>board.classList.remove("visible");
+ function tool(x){
+  eraser=x;$("pen").classList.toggle("selected",!x);
+  $("eraser").classList.toggle("selected",x);
+ }
+ $("pen").onclick=()=>tool(false);
+ $("eraser").onclick=()=>tool(true);
+ document.querySelectorAll(".board-tools [data-color]").forEach(b=>{
+  b.onclick=()=>{
+   color=b.dataset.color;tool(false);
+   document.querySelectorAll(".board-tools [data-color]").forEach(x=>x.classList.toggle("selected",x===b));
+  };
+ });
+ $("penSize").oninput=e=>size=Number(e.target.value);
+ $("undo").onclick=()=>{strokes.pop();redraw()};
+ $("clearBoard").onclick=()=>{if(confirm("Тақтаны тазалайсыз ба?")){strokes=[];redraw()}};
+ $("saveBoard").onclick=()=>{
+  redraw();const a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");
+  a.download="GEOGRAPHY-24-BY-AIARU.png";a.click();
+ };
+ window.addEventListener("resize",()=>{if(board.classList.contains("visible"))resize()});
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&board.classList.contains("visible"))$("closeBoard").click();
+ });
+})();
+
+render();tick();
+</script>
+</body>
+</html>
+
